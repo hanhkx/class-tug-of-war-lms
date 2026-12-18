@@ -1,0 +1,23 @@
+Class Tug of War: Merancang Kuis DKV dengan Mekanisme Tarik Tambang
+
+Jika jawaban benar membuat tali bergeser, apa yang terjadi ketika jawabannya salah? Pertanyaan ini membuka rancangan Class Tug of War, kuis tim untuk materi dasar Desain Komunikasi Visual (DKV). Posisi tali memberi kelas cara melihat perkembangan permainan. Setiap giliran menyediakan jeda untuk membahas alasan di balik jawaban.
+
+Naskah dan prototipe baru ini dibuat dengan bantuan AI berdasarkan brief proyek Class Tug of War untuk portofolio Haniful Khalid. Pratinjau memperlihatkan prototipe baru pada pengujian di browser. Penggunaan di kelas belum diverifikasi.
+
+Mulai dari materi yang ingin ditinjau
+
+Dalam contoh tentang hierarki visual, kelas melihat dua poster ilustratif dan menentukan poster yang judulnya lebih mudah ditemukan. Setelah jawaban dipilih, guru dapat membahas bagaimana ukuran, kontras, dan posisi teks mengarahkan pandangan. Pertanyaan lain dapat disusun dengan mencatat tujuan belajar, jawaban, dan alasan singkatnya dalam bank soal.
+
+Jadikan aturan permainan mudah diikuti
+
+Di prototipe ini, penanda tali dimulai di tengah. Jawaban benar menariknya satu langkah ke arah tim yang mendapat giliran. Jika jawaban salah, penanda tetap di posisinya dan pertanyaan berikutnya diberikan kepada tim lawan setelah pembahasan. Tim yang menarik penanda dua langkah dari tengah menang. Jika soal habis, posisi penanda menentukan pemenang atau hasil seri.
+
+[Sisipkan class-tug-of-war-preview.png di sini]
+Keterangan foto: Tangkapan uji prototipe baru di Chrome. Setelah jawaban Tim A benar, penanda bergeser satu langkah dan alasan jawaban tampil di bawah pilihan.
+Teks alternatif: Layar kuis Class Tug of War menampilkan dua poster dan penanda tali satu langkah ke arah Tim A setelah jawaban benar.
+
+Apa yang diperiksa di browser?
+
+Prototipe HTML, CSS, dan JavaScript ini memakai localStorage untuk menyimpan progres ketika browser mengizinkannya. Pengujian memeriksa perubahan skor setelah jawaban benar, posisi tali ketika jawaban salah, pergantian giliran, kondisi kemenangan, reset, dan pemulihan progres setelah halaman dimuat ulang. Tampilan juga diperiksa pada lebar 375 piksel untuk memastikan halaman tidak melebar secara horizontal.
+
+Uji kelas akan menjawab pertanyaan lain. Apakah siswa memahami giliran? Apakah mereka sempat membahas alasan jawaban? Apakah guru dapat melihat konsep mana yang perlu ditinjau kembali? Pertanyaan tersebut memerlukan observasi langsung dan belum dinilai dalam uji browser.

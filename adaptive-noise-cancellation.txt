@@ -1,0 +1,30 @@
+Merancang Eksperimen Adaptive Noise Cancellation dengan LMS di MATLAB
+
+Jika keluaran filter terdengar lebih pelan, apakah deraunya yang berkurang atau sinyal yang ingin didengar ikut teredam? Eksperimen ini dimulai dari sinyal sintetis yang acuan bersihnya diketahui. Dengan acuan itu, keluaran bisa dinilai dari seberapa dekat bentuknya dengan sinyal yang ingin dipertahankan.
+
+Naskah dan implementasi baru ini dibuat dengan bantuan AI berdasarkan brief Adaptive Noise Cancellation untuk portofolio Haniful Khalid. Grafik berasal dari replikasi eksperimen yang dijalankan di Python/NumPy. File .m disiapkan untuk MATLAB dan belum dijalankan. Percobaan ini menggunakan sinyal sintetis dan tidak memakai rekaman mikrofon.
+
+Pisahkan sinyal bersih dan referensi derau
+
+Sinyal bersih s dibuat dari dua sinus. Referensi x dibangkitkan secara acak, lalu dilewatkan melalui filter FIR untuk menghasilkan derau v. Sinyal utama d adalah s + v. Filter adaptif hanya menerima d dan x. Nilai s disimpan untuk mengevaluasi keluaran.
+
+Filter LMS memperkirakan derau dari x. Sinyal keluaran e diperoleh dengan mengurangi perkiraan derau dari d. Selisih yang sama digunakan untuk memperbarui bobot filter sampel demi sampel. Implementasi file .m menghitung pembaruan bobot secara langsung dan memakai fungsi dasar MATLAB.
+
+Siapkan pembanding untuk menguji peran referensi
+
+Eksperimen membandingkan tiga kondisi dengan sinyal utama yang sama: masukan tanpa filter, LMS dengan referensi yang berkaitan dengan derau, dan LMS dengan referensi acak independen berdaya setara. Kondisi ketiga membantu memeriksa apakah hasil bergantung pada informasi yang dibawa referensi.
+
+Konfigurasi demonstrasi menggunakan laju sampling 8 kHz, durasi 2 detik, 16 koefisien, ukuran langkah 0,015, dan seed 2026. SNR membandingkan energi sinyal bersih dengan energi selisih terhadapnya. Untuk masukan, selisihnya d − s. Untuk keluaran, selisihnya e − s. Pengukuran dihitung pada seluruh sampel dan kembali dihitung setelah 0,5 detik awal adaptasi.
+
+[Sisipkan lms-hasil-simulasi.png di sini]
+Keterangan gambar: Sinyal bersih, masukan berderau, dan keluaran LMS pada cuplikan waktu 900–940 ms. Metrik di bawah grafik memakai seluruh interval setelah 0,5 detik. Eksekusi: Python / NumPy. Data sintetis.
+Teks alternatif: Tiga grafik gelombang dengan skala yang sama membandingkan sinyal bersih, masukan berderau, dan keluaran filter LMS dari satu simulasi sintetis.
+
+Apa yang bisa disimpulkan dari satu simulasi?
+
+Untuk konfigurasi pada grafik, keluaran LMS dengan referensi terkait lebih dekat ke sinyal bersih menurut pengukuran SNR. Kontrol dengan referensi independen memberikan pembanding untuk efek tersebut. Satu realisasi derau belum cukup untuk menyimpulkan performa pada kondisi lain. Ulangi percobaan dengan seed dan parameter berbeda sebelum membuat klaim yang lebih luas.
+
+Pada rekaman mikrofon, sinyal referensi dapat ikut menangkap suara yang ingin dipertahankan. Sinkronisasi kanal dan tingkat kebocoran perlu diperiksa. Jika sinyal bersih tidak tersedia, pengukuran simulasi di atas tidak bisa langsung digunakan. Uji rekaman memerlukan desain pembanding tersendiri.
+
+Rujukan teknis: https://www.mathworks.com/help/dsp/ug/enhance-a-signal-using-lms-and-normalized-lms-algorithms.html
+Definisi SNR: https://www.mathworks.com/help/signal/ref/snr.html

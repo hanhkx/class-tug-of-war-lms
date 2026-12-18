@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Class Tug of War | Kuis DKV</title>
+  <style>
+    :root{color-scheme:light;--ink:#182e29;--muted:#4c625a;--green:#185e4c;--light:#e5f1e8;--cream:#f8f6ee;--line:#d4ddd3;--rust:#853c2d}
+    *{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;color:var(--ink);background:#eef2ec}
+    main{width:min(1100px,100% - 40px);margin:36px auto 24px}.masthead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:8px 0 24px;border-bottom:1px solid #b4c3b8}
+    h1,h2,p{margin:0}h1{font-size:clamp(36px,6vw,68px);letter-spacing:-.065em;line-height:1.05}.kicker{font-size:13px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:8px}.deck{margin-top:9px;color:var(--muted);font-size:17px}
+    button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #1f658c;outline-offset:4px}.reset{border:1px solid #a9bdaf;background:#fff;color:var(--ink);border-radius:8px;padding:10px 15px;white-space:nowrap}
+    .arena{margin-top:22px;padding:24px 28px 20px;border-radius:16px;background:#14392f;color:#fafdf8}.teams{display:flex;justify-content:space-between;gap:12px}.team{display:flex;gap:10px;align-items:center;font-size:18px;font-weight:750}.team span{font-size:13px;color:#d3e7dc;font-weight:500}.team-b{color:#ffe2c7}.track{position:relative;height:52px;margin:8px 13px 0;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;isolation:isolate}
+    .track::before{content:"";position:absolute;z-index:-1;top:24px;left:0;right:0;height:5px;background:#a9bfae;border-radius:12px}.tick{height:16px;width:2px;background:#c1d7c8;justify-self:center}.tick:nth-child(3){height:28px;width:3px}.marker{width:23px;height:23px;background:#ffe3a7;position:absolute;top:15px;left:var(--position,50%);transform:translateX(-50%) rotate(45deg);border:3px solid #14392f;border-radius:6px;transition:left .24s ease;box-shadow:0 0 0 2px #ffe3a7}.pull-note{text-align:center;color:#edf6ec;font-size:14px}
+    .card{margin-top:18px;border:1px solid var(--line);border-radius:16px;background:var(--cream);padding:22px 28px}.meta{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:13px}.turn{font-size:14px;font-weight:750;padding:6px 11px;background:var(--light);color:var(--green);border-radius:6px}.progress{font-size:14px;color:var(--muted)}h2{font-size:clamp(21px,3vw,32px);letter-spacing:-.027em;line-height:1.24}
+    .options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:15px 0}.answer{min-width:0;min-height:105px;display:block;text-align:left;background:#fff;border:1px solid #b8c8bc;border-radius:11px;padding:13px 16px;color:var(--ink)}.answer:hover:not(:disabled){border-color:var(--green);background:#f1f7f1}.answer:disabled{cursor:default;color:var(--ink);opacity:1}.answer.correct{background:#e4f2e6;border:2px solid #448c61}.answer.wrong{background:#faece5;border:2px solid #ab5645}.choice{font-size:13px;letter-spacing:.07em;font-weight:750;color:var(--muted)}.caption{display:block;margin-top:7px;font-size:18px;font-weight:670}.poster{display:block;margin-top:8px;padding:9px 13px;border-radius:5px;line-height:1.2;background:#173e53;color:#fff5d2}.poster-a strong{font-size:clamp(14px,2.5vw,28px);letter-spacing:.015em;display:block}.poster-a small{font-size:13px}.poster-b{background:#efdfc1;color:#485253}.poster-b strong,.poster-b small{font-size:15px;font-weight:500;display:block}
+    .bottom{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;min-height:48px}.feedback{font-size:15px;line-height:1.4;color:var(--muted)}.feedback strong{color:var(--ink)}.next{background:var(--green);color:white;border:0;border-radius:8px;padding:11px 16px;font-weight:700}.next[hidden]{display:none}footer{margin-top:18px;font-size:13px;color:var(--muted);line-height:1.5}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:600px){main{width:calc(100% - 24px);margin-top:18px}.masthead{align-items:flex-start}.reset{padding:7px 9px}.arena,.card{padding:17px 14px}.teams{flex-wrap:wrap}.options{gap:8px}.answer{padding:10px}.bottom{grid-template-columns:1fr}.next{justify-self:start}.poster{padding:8px}.team{font-size:16px}}
+    @media(prefers-reduced-motion:reduce){.marker{transition:none}}
+  </style>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div><p class="kicker">Prototipe baru · Kuis DKV</p><h1>Class Tug of War</h1><p class="deck">Jawab, bahas alasannya, lalu tarik penanda ke arah timmu.</p></div>
+      <button id="reset" class="reset" type="button">Mulai ulang</button>
+    </header>
+    <section class="arena" aria-label="Posisi tali">
+      <div class="teams"><p class="team">Tim A <span id="scoreA"></span></p><p class="team team-b">Tim B <span id="scoreB"></span></p></div>
+      <div id="track" class="track" aria-hidden="true"><i class="tick"></i><i class="tick"></i><i class="tick"></i><i class="tick"></i><i class="tick"></i><i class="marker"></i></div>
+      <p id="ropeText" class="pull-note"></p>
+    </section>
+    <section class="card" aria-labelledby="question">
+      <div class="meta"><p id="turn" class="turn"></p><p id="progress" class="progress"></p></div>
+      <h2 id="question" tabindex="-1"></h2>
+      <div id="options" class="options"></div>
+      <div class="bottom"><p id="feedback" class="feedback" role="status" aria-live="polite"></p><button id="next" class="next" type="button" hidden>Soal berikutnya</button></div>
+    </section>
+    <footer>Batas menang dua langkah dari tengah. Jika soal habis, posisi tali menentukan pemenang. Prototipe baru ini dibuat dengan bantuan AI untuk mendemonstrasikan rancangan.</footer>
+  </main>
+  <script>
+    const questions = [
+      {prompt:'Di poster mana judul lebih mudah ditemukan?', options:['Poster A','Poster B'], correct:0, posters:true, reason:'Ukuran dan kontras judul pada Poster A membuatnya terlihat lebih dulu.'},
+      {prompt:'Bagaimana menonjolkan informasi penting pada latar terang?', options:['Gunakan teks yang hampir sama terang','Gunakan teks yang cukup gelap'], correct:1, reason:'Perbedaan terang dan gelap membantu teks terpisah dari latarnya.'},
+      {prompt:'Bagaimana menunjukkan bahwa judul dan keterangannya saling terkait?', options:['Tempatkan keduanya berdekatan','Pisahkan keduanya sejauh mungkin'], correct:0, reason:'Kedekatan membantu pembaca melihat dua unsur sebagai satu kelompok.'},
+      {prompt:'Apa tujuan menjaga jarak antarelemen tetap konsisten?', options:['Membuat semua elemen tampak sama penting','Membantu pembaca mengikuti susunan informasi'], correct:1, reason:'Jarak yang konsisten memperjelas kelompok dan urutan informasi.'}
+    ];
+    const limit = 2;
+    const storageKey = 'class-tug-of-war.v1';
+    const ui = Object.fromEntries(['scoreA','scoreB','track','ropeText','turn','progress','question','options','feedback','next','reset'].map(id=>[id,document.getElementById(id)]));
+    const newGame = ()=>({index:0, team:0, position:0, scores:[0,0], answered:null});
+    const teamName = number => number === 0 ? 'Tim A' : 'Tim B';
+
+    function readGame() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey));
+        const validScore = saved?.scores?.length === 2 && saved.scores.every(value=>Number.isInteger(value) && value >= 0 && value <= questions.length);
+        if (validScore && Number.isInteger(saved.index) && saved.index>=0 && saved.index<questions.length && [0,1].includes(saved.team) && Number.isInteger(saved.position) && Math.abs(saved.position)<=limit && [null,0,1].includes(saved.answered) && saved.position===saved.scores[1]-saved.scores[0]) return saved;
+      } catch { /* Keep playing if the browser disables local storage. */ }
+      return newGame();
+    }
+
+    let game = readGame();
+
+    function saveGame() {
+      try { localStorage.setItem(storageKey, JSON.stringify(game)); } catch { /* Storage is optional. */ }
+    }
+
+    function roundFinished() {
+      return Math.abs(game.position) === limit || (game.index === questions.length - 1 && game.answered !== null);
+    }
+
+    function choose(index) {
+      if (game.answered !== null || roundFinished()) return;
+      const question = questions[game.index];
+      game.answered = index;
+      if (index === question.correct) {
+        game.position += game.team === 0 ? -1 : 1;
+        game.scores[game.team] += 1;
+      }
+      saveGame();
+      render();
+      (ui.next.hidden ? ui.reset : ui.next).focus();
+    }
+
+    function render() {
+      const question = questions[game.index];
+      const checked = game.answered !== null;
+      const finished = roundFinished();
+      const leader = game.position === 0 ? null : teamName(game.position < 0 ? 0 : 1);
+      ui.scoreA.textContent = `${game.scores[0]} benar`;
+      ui.scoreB.textContent = `${game.scores[1]} benar`;
+      ui.track.style.setProperty('--position', `${50 + game.position * 20}%`);
+      ui.ropeText.textContent = leader ? `Penanda ${Math.abs(game.position)} langkah ke arah ${leader}` : 'Penanda di tengah';
+      ui.turn.textContent = finished ? (leader ? `${leader} menang` : 'Ronde seri') : `Giliran ${teamName(game.team)}`;
+      ui.progress.textContent = `Soal ${game.index + 1} dari ${questions.length}`;
+      ui.question.textContent = question.prompt;
+      ui.options.replaceChildren(...question.options.map((option,index)=>{
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'answer';
+        button.disabled = checked;
+        const name = document.createElement('span');
+        name.className = 'choice';
+        name.textContent = question.posters ? option : `Pilihan ${index === 0 ? 'A' : 'B'}`;
+        button.append(name);
+        if (question.posters) {
+          const poster = document.createElement('span');
+          poster.className = `poster poster-${index === 0 ? 'a' : 'b'}`;
+          const title = document.createElement('strong');
+          title.textContent = 'Festival Sekolah';
+          const detail = document.createElement('small');
+          detail.textContent = 'Acara tahunan';
+          poster.append(title,detail);
+          button.append(poster);
+        } else {
+          const caption = document.createElement('span');
+          caption.className = 'caption';
+          caption.textContent = option;
+          button.append(caption);
+        }
+        if (checked && index === question.correct) button.classList.add('correct');
+        if (checked && index === game.answered && index !== question.correct) button.classList.add('wrong');
+        button.addEventListener('click',()=>choose(index));
+        return button;
+      }));
+      ui.feedback.replaceChildren();
+      if (checked) {
+        const verdict = document.createElement('strong');
+        verdict.textContent = game.answered === question.correct ? 'Jawaban benar. ' : 'Jawaban belum tepat. ';
+        ui.feedback.append(verdict,question.reason);
+      } else {
+        ui.feedback.textContent = 'Diskusikan jawabannya, lalu pilih salah satu pilihan.';
+      }
+      ui.next.hidden = !checked || finished;
+    }
+
+    ui.next.addEventListener('click',()=>{
+      if (roundFinished() || game.answered === null) return;
+      game.index += 1;
+      game.team = 1 - game.team;
+      game.answered = null;
+      saveGame();
+      render();
+      ui.question.focus();
+    });
+    ui.reset.addEventListener('click',()=>{
+      game = newGame();
+      saveGame();
+      render();
+      ui.question.focus();
+    });
+    render();
+  </script>
+</body>
+</html>
